@@ -1,0 +1,81 @@
+﻿@model IEnumerable<SanPham>
+@{
+    ViewData["Title"] = "Sản Phẩm";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Danh Mục</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="@Url.Action("SanPham", "Home")"
+                           class="list-group-item list-group-item-action @(ViewBag.CategoryId == null ? "active" : "")">
+                            Tất Cả Danh Mục
+                        </a>
+                        @foreach (var category in ViewBag.DanhMuc)
+                        {
+                            <a href="@Url.Action("SanPham", "Home", new { categoryId = category.MaLoai })"
+                               class="list-group-item list-group-item-action @(ViewBag.CategoryId == category.MaLoai ? "active" : "")">
+                                @category.TenLoai
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product List -->
+        <div class="col-md-9">
+            <!-- Search Box -->
+            <form method="get" class="mb-4">
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control"
+                           placeholder="Tìm kiếm sản phẩm..." value="@ViewBag.Search">
+                    <button class="btn btn-primary" type="submit">Tìm Kiếm</button>
+                </div>
+            </form>
+
+            <!-- Products -->
+            <div class="row">
+                @foreach (var product in Model)
+                {
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 product-card">
+                            <img src="~/images/products/@product.HinhAnh"
+                                 class="card-img-top"
+                                 alt="@product.TenSP"
+                                 style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h6 class="card-title">@product.TenSP</h6>
+                                <p class="card-text text-muted small">@product.Loai?.TenLoai</p>
+                                <p class="card-text text-primary fw-bold">@product.DonGia.ToString("N0") ₫</p>
+                                <p class="card-text small text-muted">
+                                    <span class="badge bg-@(product.SoLuongTon > 0 ? "success" : "danger")">
+                                        @(product.SoLuongTon > 0 ? "Còn Hàng" : "Hết Hàng")
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a href="@Url.Action("ChiTietSanPham", "Home", new { id = product.MaSP })"
+                                   class="btn btn-outline-primary btn-sm">Xem Chi Tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <h4>Không tìm thấy sản phẩm nào</h4>
+                    <p class="text-muted">Hãy thử tìm kiếm với từ khóa khác</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

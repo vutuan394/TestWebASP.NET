@@ -1,0 +1,25 @@
+﻿<div class="card">
+    <div class="card-header bg-brown text-white">
+        <h5 class="mb-0">Tài Khoản</h5>
+    </div>
+    <div class="list-group list-group-flush">
+        @{
+            var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+        }
+        <a href="@Url.Action("Profile", "Account")" class="list-group-item list-group-item-action @(currentAction == "Profile" ? "active" : "")">
+            <i class="fas fa-user"></i> Thông Tin Cá Nhân
+        </a>
+        <a href="@Url.Action("Orders", "Account")" class="list-group-item list-group-item-action @(currentAction == "Orders" ? "active" : "")">
+            <i class="fas fa-receipt"></i> Đơn Hàng Của Tôi
+        </a>
+        <a href="@Url.Action("Favorites", "Account")" class="list-group-item list-group-item-action @(currentAction == "Favorites" ? "active" : "")">
+            <i class="fas fa-heart"></i> Sản Phẩm Yêu Thích
+        </a>
+        <a href="@Url.Action("ChangePassword", "Account")" class="list-group-item list-group-item-action @(currentAction == "ChangePassword" ? "active" : "")">
+            <i class="fas fa-lock"></i> Đổi Mật Khẩu
+        </a>
+        <a href="@Url.Action("Logout", "Account")" class="list-group-item list-group-item-action text-danger">
+            <i class="fas fa-sign-out-alt"></i> Đăng Xuất
+        </a>
+    </div>
+</div>

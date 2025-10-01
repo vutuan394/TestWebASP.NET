@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Đặt Hàng Thành Công";
+    var orderCode = ViewBag.OrderCode as string;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white text-center">
+                    <h2 class="mb-0"><i class="fas fa-check-circle"></i> Đặt Hàng Thành Công</h2>
+                </div>
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle fa-5x text-success mb-3"></i>
+                        <h3 class="text-success">Cảm ơn bạn đã đặt hàng!</h3>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(orderCode))
+                    {
+                        <div class="alert alert-info mb-4">
+                            <h5 class="alert-heading">Mã đơn hàng của bạn:</h5>
+                            <p class="h4 text-primary mb-0">@orderCode</p>
+                        </div>
+                    }
+
+                    <div class="order-info mb-4">
+                        <p class="lead">Đơn hàng của bạn đã được tiếp nhận và đang được xử lý.</p>
+                        <p class="text-muted">Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất để xác nhận đơn hàng.</p>
+                    </div>
+
+                    <div class="next-steps mb-4">
+                        <h5 class="mb-3">Bạn có thể:</h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-2">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <i class="fas fa-shopping-bag fa-2x text-primary mb-2"></i>
+                                        <h6>Tiếp tục mua sắm</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <i class="fas fa-user fa-2x text-info mb-2"></i>
+                                        <h6>Theo dõi đơn hàng</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <i class="fas fa-home fa-2x text-success mb-2"></i>
+                                        <h6>Về trang chủ</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="@Url.Action("SanPham", "Home")" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-shopping-bag"></i> Tiếp Tục Mua Sắm
+                        </a>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-home"></i> Về Trang Chủ
+                        </a>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h6 class="mb-2">Thông tin hỗ trợ:</h6>
+                        <p class="mb-1">
+                            <i class="fas fa-phone text-primary"></i>
+                            Hotline: <strong>1900 1234</strong>
+                        </p>
+                        <p class="mb-0">
+                            <i class="fas fa-envelope text-primary"></i>
+                            Email: <strong>support@noithat.com</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

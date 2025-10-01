@@ -1,0 +1,134 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var stats = ViewBag.Stats as dynamic;
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">Dashboard</h2>
+
+    <!-- Statistics Cards -->
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Tổng Sản Phẩm
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.TotalProducts</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-boxes fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Tổng Đơn Hàng
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.TotalOrders</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-receipt fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Khách Hàng
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.TotalCustomers</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Doanh Thu
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.Revenue.ToString("N0") ₫</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <div class="text-center">
+                        <i class="fas fa-plus-circle fa-2x mb-2"></i>
+                        <div>Thêm Sản Phẩm</div>
+                    </div>
+                </div>
+                <a class="card-footer text-white small stretched-link" href="@Url.Action("CreateProduct", "Admin")"></a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <div class="text-center">
+                        <i class="fas fa-boxes fa-2x mb-2"></i>
+                        <div>Quản Lý Sản Phẩm</div>
+                    </div>
+                </div>
+                <a class="card-footer text-white small stretched-link" href="@Url.Action("Products", "Admin")"></a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-info text-white shadow">
+                <div class="card-body">
+                    <div class="text-center">
+                        <i class="fas fa-receipt fa-2x mb-2"></i>
+                        <div>Đơn Hàng</div>
+                    </div>
+                </div>
+                <a class="card-footer text-white small stretched-link" href="@Url.Action("Orders", "Admin")"></a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-warning text-white shadow">
+                <div class="card-body">
+                    <div class="text-center">
+                        <i class="fas fa-users fa-2x mb-2"></i>
+                        <div>Khách Hàng</div>
+                    </div>
+                </div>
+                <a class="card-footer text-white small stretched-link" href="#"></a>
+            </div>
+        </div>
+    </div>
+</div>

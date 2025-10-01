@@ -1,0 +1,88 @@
+﻿@model HoaDon
+@{
+    ViewData["Title"] = "Chi Tiết Đơn Hàng";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Chi Tiết Đơn Hàng: @Model.MaHD</h2>
+        <a href="@Url.Action("Orders", "Admin")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Sản Phẩm Đã Đặt</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Sản Phẩm</th>
+                                    <th>Đơn Giá</th>
+                                    <th>Số Lượng</th>
+                                    <th>Thành Tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.CTHoaDons != null)
+                                {
+                                    @foreach (var item in Model.CTHoaDons)
+                                    {
+                                        <tr>
+                                            <td>@(item.SanPham?.TenSP ?? "Sản phẩm không tồn tại")</td>
+                                            <td>@(item.SanPham?.DonGia.ToString("N0") ?? "0") ₫</td>
+                                            <td>@(item.SoLuong ?? 0)</td>
+                                            <td>@(((item.SoLuong ?? 0) * (item.SanPham?.DonGia ?? 0)).ToString("N0")) ₫</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end"><strong>Tổng Cộng:</strong></td>
+                                    <td><strong>@(Model.TongTien?.ToString("N0") ?? "0") ₫</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Thông Tin Đơn Hàng</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mã Đơn Hàng:</strong> @Model.MaHD</p>
+                    <p><strong>Ngày Đặt:</strong> @(Model.NgayLap?.ToString("dd/MM/yyyy") ?? "N/A")</p>
+                    <p><strong>Khách Hàng:</strong> @(Model.KhachHang?.HoTen ?? "N/A")</p>
+                    <p><strong>Email:</strong> @(Model.KhachHang?.Email ?? "N/A")</p>
+                    <p><strong>Điện Thoại:</strong> @(Model.KhachHang?.DienThoai ?? "N/A")</p>
+                    <p><strong>Địa Chỉ:</strong> @(Model.KhachHang?.DiaChi ?? "Chưa cập nhật")</p>
+
+                    <div class="mb-3">
+                        <strong>Trạng Thái:</strong>
+                        <span class="badge bg-@(Model.TinhTrang == true ? "success" : "warning") ms-2">
+                            @(Model.TinhTrang == true ? "Đã hoàn thành" : "Đang xử lý")
+                        </span>
+                    </div>
+
+                    <form method="post" action="@Url.Action("UpdateOrderStatus", "Admin")">
+                        <input type="hidden" name="maHD" value="@Model.MaHD" />
+                        <input type="hidden" name="tinhTrang" value="@(!(Model.TinhTrang ?? false))" />
+                        <button type="submit" class="btn btn-@(Model.TinhTrang == true ? "warning" : "success") w-100">
+                            @(Model.TinhTrang == true ? "Đánh dấu chưa hoàn thành" : "Đánh dấu đã hoàn thành")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

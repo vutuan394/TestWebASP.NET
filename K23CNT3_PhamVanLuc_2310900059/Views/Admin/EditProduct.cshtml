@@ -1,0 +1,153 @@
+﻿@model SanPham
+@{
+    ViewData["Title"] = "Sửa Sản Phẩm";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Sửa Sản Phẩm: @Model.TenSP</h2>
+        <a href="@Url.Action("Products", "Admin")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="MaSP" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="MaSP" class="form-label">Mã Sản Phẩm</label>
+                            <input asp-for="MaSP" class="form-control" readonly />
+                            <small class="form-text text-muted">Mã sản phẩm không thể thay đổi</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="TenSP" class="form-label">Tên Sản Phẩm *</label>
+                            <input asp-for="TenSP" class="form-control" required />
+                            <span asp-validation-for="TenSP" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MaLoai" class="form-label">Danh Mục *</label>
+                            <select asp-for="MaLoai" class="form-control" required>
+                                <option value="">Chọn danh mục</option>
+                                @foreach (var category in ViewBag.DanhMuc)
+                                {
+                                    <option value="@category.MaLoai" selected="@(category.MaLoai == Model.MaLoai)">@category.TenLoai</option>
+                                }
+                            </select>
+                            <span asp-validation-for="MaLoai" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MaNCC" class="form-label">Nhà Cung Cấp</label>
+                            <select asp-for="MaNCC" class="form-control">
+                                <option value="">Chọn nhà cung cấp</option>
+                                @foreach (var supplier in ViewBag.NhaCungCap)
+                                {
+                                    <option value="@supplier.MaNCC" selected="@(supplier.MaNCC == Model.MaNCC)">@supplier.TenNCC</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DonGia" class="form-label">Đơn Giá *</label>
+                            <input asp-for="DonGia" type="number" class="form-control" required />
+                            <span asp-validation-for="DonGia" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="SoLuongTon" class="form-label">Số Lượng Tồn *</label>
+                            <input asp-for="SoLuongTon" type="number" class="form-control" required />
+                            <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Hình Ảnh Hiện Tại</label>
+                            <div>
+                                <img src="~/images/products/@(Model.HinhAnh ?? "default.jpg")"
+                                     alt="@Model.TenSP"
+                                     style="max-width: 200px; max-height: 200px;"
+                                     onerror="this.src='/images/placeholder.jpg'" />
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Thay Đổi Hình Ảnh</label>
+                            <input type="file" name="hinhAnh" class="form-control" accept="image/*" />
+                            <small class="form-text text-muted">Để trống nếu không muốn thay đổi ảnh</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MoTa" class="form-label">Mô Tả</label>
+                            <textarea asp-for="MoTa" class="form-control" rows="3">@Model.MoTa</textarea>
+                            <span asp-validation-for="MoTa" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="KichThuoc" class="form-label">Kích Thước</label>
+                            <input asp-for="KichThuoc" class="form-control" value="@Model.KichThuoc" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="MauSac" class="form-label">Màu Sắc</label>
+                            <input asp-for="MauSac" class="form-control" value="@Model.MauSac" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="ChatLieu" class="form-label">Chất Liệu</label>
+                            <input asp-for="ChatLieu" class="form-control" value="@Model.ChatLieu" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="XuatXu" class="form-label">Xuất Xứ</label>
+                            <input asp-for="XuatXu" class="form-control" value="@Model.XuatXu" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="DonVi" class="form-label">Đơn Vị</label>
+                    <input asp-for="DonVi" class="form-control" value="@Model.DonVi" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="GhiChu" class="form-label">Ghi Chú</label>
+                    <textarea asp-for="GhiChu" class="form-control" rows="2">@Model.GhiChu</textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ChuongTrinhApDung" class="form-label">Chương Trình Áp Dụng</label>
+                    <textarea asp-for="ChuongTrinhApDung" class="form-control" rows="2">@Model.ChuongTrinhApDung</textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Cập Nhật Sản Phẩm</button>
+                    <a href="@Url.Action("Products", "Admin")" class="btn btn-secondary">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

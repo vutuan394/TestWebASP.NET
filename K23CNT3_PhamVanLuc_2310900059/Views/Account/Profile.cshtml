@@ -1,0 +1,252 @@
+﻿@model KhachHang
+@{
+    ViewData["Title"] = "Tài Khoản Cá Nhân";
+    var avatarList = ViewBag.AvatarList as List<string> ?? new List<string>();
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar Menu -->
+        <div class="col-md-3">
+            @await Html.PartialAsync("_AccountMenu")
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Thông Tin Cá Nhân</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["Success"]</div>
+                    }
+
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <!-- Avatar Section -->
+                            <div class="col-md-4">
+                                <div class="avatar-section text-center mb-4">
+                                    <!-- Hiển thị avatar hiện tại -->
+                                    <div class="current-avatar mb-3">
+                                        @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                                        {
+                                            <img src="~/images/avatars/@Model.HinhAnh"
+                                                 class="rounded-circle shadow"
+                                                 alt="Avatar"
+                                                 style="width: 150px; height: 150px; object-fit: cover;"
+                                                 onerror="this.src='/images/avatars/default/default-avatar.jpg'">
+                                        }
+                                        else
+                                        {
+                                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center shadow"
+                                                 style="width: 150px; height: 150px; border: 2px dashed #dee2e6;">
+                                                <i class="fas fa-user fa-3x text-muted"></i>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <!-- Chọn avatar từ thư viện -->
+                                    <div class="avatar-library mb-4">
+                                        <h6 class="text-muted mb-3">Chọn avatar mẫu:</h6>
+                                        <div class="avatar-grid">
+                                            @foreach (var avatar in avatarList)
+                                            {
+                                                <label class="avatar-option">
+                                                    <input type="radio" name="selectedAvatar" value="@avatar"
+                                                           @(Model.HinhAnh == $"samples/{avatar}" ? "checked" : "")>
+                                                    <img src="~/images/avatars/samples/@avatar"
+                                                         class="rounded-circle @(Model.HinhAnh == $"samples/{avatar}" ? "avatar-selected" : "avatar-unselected")"
+                                                         alt="@avatar"
+                                                         style="width: 50px; height: 50px; object-fit: cover; cursor: pointer;"
+                                                         onerror="this.src='/images/avatars/default/default-avatar.jpg'">
+                                                </label>
+                                            }
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input" type="radio" name="selectedAvatar" value="none" id="noAvatar" @(string.IsNullOrEmpty(Model.HinhAnh) ? "checked" : "")>
+                                            <label class="form-check-label text-muted small" for="noAvatar">
+                                                Không sử dụng avatar
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Upload avatar từ máy -->
+                                    <div class="custom-avatar-upload">
+                                        <h6 class="text-muted mb-3">Hoặc upload từ máy:</h6>
+                                        <div class="input-group">
+                                            <input type="file" class="form-control form-control-sm" id="customAvatar" name="customAvatar" accept="image/*">
+                                            <label class="input-group-text btn btn-outline-secondary btn-sm" for="customAvatar">
+                                                <i class="fas fa-folder-open"></i>
+                                            </label>
+                                        </div>
+                                        <small class="form-text text-muted">Hỗ trợ: JPG, PNG, GIF (tối đa 2MB)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Thông tin cá nhân -->
+                            <div class="col-md-8">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="HoTen" class="form-label">Họ và Tên *</label>
+                                            <input asp-for="HoTen" class="form-control" required>
+                                            <span asp-validation-for="HoTen" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="Email" class="form-label">Email *</label>
+                                            <input asp-for="Email" type="email" class="form-control" required>
+                                            <span asp-validation-for="Email" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="DienThoai" class="form-label">Điện Thoại</label>
+                                            <input asp-for="DienThoai" class="form-control">
+                                            <span asp-validation-for="DienThoai" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label asp-for="NgaySinh" class="form-label">Ngày Sinh</label>
+                                            <input asp-for="NgaySinh" type="date" class="form-control">
+                                            <span asp-validation-for="NgaySinh" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label asp-for="DiaChi" class="form-label">Địa Chỉ</label>
+                                    <textarea asp-for="DiaChi" class="form-control" rows="3" placeholder="Nhập địa chỉ của bạn..."></textarea>
+                                    <span asp-validation-for="DiaChi" class="text-danger small"></span>
+                                </div>
+
+                                <!-- Hidden fields -->
+                                <input type="hidden" asp-for="MaKH" />
+                                <input type="hidden" asp-for="MatKhau" />
+                                <input type="hidden" asp-for="MaNhom" />
+                                <input type="hidden" asp-for="TinhTrang" />
+
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary me-md-2">Hủy</a>
+                                    <button type="submit" class="btn btn-primary">Cập Nhật Thông Tin</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .avatar-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+            .avatar-option input[type="radio"] {
+                display: none;
+            }
+
+        .avatar-selected {
+            border: 3px solid #8B4513;
+            transform: scale(1.1);
+        }
+
+        .avatar-unselected {
+            border: 2px solid #dee2e6;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+            .avatar-unselected:hover {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+        .current-avatar img,
+        .current-avatar div {
+            transition: all 0.3s ease;
+        }
+
+        .custom-avatar-upload .form-control:focus {
+            border-color: #8B4513;
+            box-shadow: 0 0 0 0.2rem rgba(139, 69, 19, 0.25);
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // Xử lý chọn avatar
+        $('.avatar-option input[type="radio"]').change(function() {
+            $('.avatar-selected').removeClass('avatar-selected').addClass('avatar-unselected');
+            $(this).siblings('img').removeClass('avatar-unselected').addClass('avatar-selected');
+
+            // Clear file input khi chọn avatar mẫu
+            $('#customAvatar').val('');
+
+            // Cập nhật preview
+            updateAvatarPreview($(this).val());
+        });
+
+        // Xử lý khi upload file
+        $('#customAvatar').change(function() {
+            if (this.files && this.files[0]) {
+                // Bỏ chọn tất cả avatar mẫu
+                $('.avatar-option input[type="radio"]').prop('checked', false);
+                $('.avatar-selected').removeClass('avatar-selected').addClass('avatar-unselected');
+                $('#noAvatar').prop('checked', true);
+
+                // Preview ảnh mới
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $('.current-avatar').html('<img src="' + e.target.result + '" class="rounded-circle shadow" style="width: 150px; height: 150px; object-fit: cover;">');
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        // Xử lý khi chọn "Không sử dụng avatar"
+        $('#noAvatar').change(function() {
+            if ($(this).is(':checked')) {
+                $('.current-avatar').html('<div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center shadow" style="width: 150px; height: 150px; border: 2px dashed #dee2e6;"><i class="fas fa-user fa-3x text-muted"></i></div>');
+                $('#customAvatar').val('');
+            }
+        });
+
+        // Cập nhật preview khi chọn avatar mẫu
+        function updateAvatarPreview(avatarName) {
+            if (avatarName && avatarName !== 'none') {
+                $('.current-avatar').html('<img src="/images/avatars/samples/' + avatarName + '" class="rounded-circle shadow" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src=\'/images/avatars/default/default-avatar.jpg\'">');
+            } else if (avatarName === 'none') {
+                $('.current-avatar').html('<div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center shadow" style="width: 150px; height: 150px; border: 2px dashed #dee2e6;"><i class="fas fa-user fa-3x text-muted"></i></div>');
+            }
+        }
+
+        // Khởi tạo preview ban đầu
+        $(document).ready(function() {
+            var selectedAvatar = $('.avatar-option input[type="radio"]:checked').val();
+            if (selectedAvatar) {
+                updateAvatarPreview(selectedAvatar);
+            }
+        });
+    </script>
+}

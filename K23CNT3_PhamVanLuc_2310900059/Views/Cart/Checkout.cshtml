@@ -1,0 +1,84 @@
+﻿@using K23CNT3_PhamVanLuc_2310900059.Services
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+a@{
+ViewData["Title"] = "Thanh Toán";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Thanh Toán</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Thông Tin Giao Hàng</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="form-group mb-3">
+                            <label for="hoTen">Họ và Tên *</label>
+                            <input type="text" class="form-control" id="hoTen" name="hoTen" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="dienThoai">Điện Thoại *</label>
+                            <input type="tel" class="form-control" id="dienThoai" name="dienThoai" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="diaChi">Địa Chỉ Giao Hàng *</label>
+                            <textarea class="form-control" id="diaChi" name="diaChi" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="ghiChu">Ghi Chú</label>
+                            <textarea class="form-control" id="ghiChu" name="ghiChu" rows="2"
+                                      placeholder="Ghi chú về đơn hàng..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Đặt Hàng
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Đơn Hàng Của Bạn</h5>
+                </div>
+                <div class="card-body">
+                    @{
+                        var cartService = Context.RequestServices.GetService<K23CNT3_PhamVanLuc_2310900059.Services.CartService>();
+                        var cart = cartService?.GetCart() ?? new List<CartItem>();
+                        var total = cartService?.GetCartTotal() ?? 0;
+                    }
+
+                    @foreach (var item in cart)
+                    {
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <small>@item.TenSP</small>
+                                <br>
+                                <small class="text-muted">@item.SoLuong x @item.DonGia.ToString("N0") ₫</small>
+                            </div>
+                            <small>@item.ThanhTien.ToString("N0") ₫</small>
+                        </div>
+                    }
+
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <strong>Tổng cộng:</strong>
+                        <strong class="text-primary">@total.ToString("N0") ₫</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

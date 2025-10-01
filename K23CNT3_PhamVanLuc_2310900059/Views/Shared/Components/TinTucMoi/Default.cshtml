@@ -1,0 +1,58 @@
+﻿@model IEnumerable<TinTuc>
+
+@if (Model.Any())
+{
+    <section class="news-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 text-brown">Tin Tức & Sự Kiện</h2>
+            <div class="row">
+                @foreach (var tintuc in Model)
+                {
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 news-card">
+                            @if (!string.IsNullOrEmpty(tintuc.HinhAnh))
+                            {
+                                <img src="~/images/tintuc/@tintuc.HinhAnh"
+                                     class="card-img-top"
+                                     alt="@tintuc.TieuDe"
+                                     style="height: 200px; object-fit: cover;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center"
+                                     style="height: 200px; display: none;">
+                                    <i class="fas fa-newspaper fa-3x text-white"></i>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center"
+                                     style="height: 200px;">
+                                    <i class="fas fa-newspaper fa-3x text-white"></i>
+                                </div>
+                            }
+                            <div class="card-body">
+                                <h5 class="card-title">@tintuc.TieuDe</h5>
+                                <p class="card-text text-muted">@tintuc.TomTat</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar"></i>
+                                        @tintuc.NgayDang.ToString("dd/MM/yyyy")
+                                    </small>
+                                    <small class="text-muted">
+                                        <i class="fas fa-eye"></i> @tintuc.LuotXem
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a href="@Url.Action("ChiTiet", "TinTuc", new { id = tintuc.MaTinTuc })"
+                                   class="btn btn-outline-primary btn-sm">Đọc Tiếp</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-4">
+                <a href="@Url.Action("Index", "TinTuc")" class="btn btn-primary">Xem Tất Cả Tin Tức</a>
+            </div>
+        </div>
+    </section>
+}

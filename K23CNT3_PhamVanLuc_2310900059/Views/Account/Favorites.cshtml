@@ -1,0 +1,59 @@
+﻿@section Scripts {
+    <script>
+        // Xóa khỏi yêu thích
+        $('.favorite-btn').click(function() {
+            var productId = $(this).data('product-id');
+            var button = $(this);
+
+            $.post('@Url.Action("ToggleFavorite", "Account")', { maSP: productId }, function(response) {
+                if (response.success) {
+                    // Tìm phần tử cha và ẩn đi
+                    button.closest('.col-lg-4').fadeOut(300, function() {
+                        $(this).remove();
+
+                        // Kiểm tra nếu không còn sản phẩm nào thì hiển thị thông báo
+                        if ($('.product-card').length === 0) {
+                            location.reload(); // Reload trang để hiển thị thông báo trống
+                        }
+                    });
+                } else {
+                    alert(response.message);
+                }
+            }).fail(function() {
+                alert('Có lỗi xảy ra, vui lòng thử lại!');
+            });
+        });
+
+        // Thêm vào giỏ hàng
+        $('.add-to-cart').click(function() {
+            var productId = $(this).data('product-id');
+            var button = $(this);
+
+            $.post('@Url.Action("AddToCart", "Cart")', {
+                maSP: productId,
+                quantity: 1
+            }, function(response) {
+                if (response.success) {
+                    // Hiển thị thông báo
+                    alert(response.message);
+                    // Cập nhật số lượng giỏ hàng
+                    $('#cartCount').text(response.cartCount);
+
+                    // Thêm hiệu ứng cho button
+                    button.html('<i class="fas fa-check"></i>');
+                    button.removeClass('btn-primary').addClass('btn-success');
+
+                    // Reset sau 2 giây
+                    setTimeout(function() {
+                        button.html('<i class="fas fa-cart-plus"></i>');
+                        button.removeClass('btn-success').addClass('btn-primary');
+                    }, 2000);
+                } else {
+                    alert(response.message);
+                }
+            }).fail(function() {
+                alert('Có lỗi xảy ra khi thêm vào giỏ hàng!');
+            });
+        });
+    </script>
+}

@@ -1,0 +1,91 @@
+﻿@model TinTuc
+@{
+    ViewData["Title"] = "Thêm Tin Tức Mới";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Thêm Tin Tức Mới</h2>
+        <a href="@Url.Action("News", "Admin")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group mb-3">
+                            <label asp-for="TieuDe" class="form-label">Tiêu đề *</label>
+                            <input asp-for="TieuDe" class="form-control" />
+                            <span asp-validation-for="TieuDe" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="TomTat" class="form-label">Tóm tắt</label>
+                            <textarea asp-for="TomTat" class="form-control" rows="3" placeholder="Mô tả ngắn về tin tức..."></textarea>
+                            <span asp-validation-for="TomTat" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="NoiDung" class="form-label">Nội dung *</label>
+                            <textarea asp-for="NoiDung" class="form-control" rows="10" placeholder="Nội dung chi tiết..."></textarea>
+                            <span asp-validation-for="NoiDung" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label asp-for="HinhAnh" class="form-label">Hình ảnh</label>
+                            <input type="file" name="hinhAnh" class="form-control" accept="image/*" />
+                            <small class="form-text text-muted">Chọn ảnh đại diện cho tin tức</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="TacGia" class="form-label">Tác giả</label>
+                            <input asp-for="TacGia" class="form-control" value="Administrator" />
+                            <span asp-validation-for="TacGia" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="TrangThai" class="form-label">Trạng thái</label>
+                            <select asp-for="TrangThai" class="form-control">
+                                <option value="true">Hiển thị</option>
+                                <option value="false">Ẩn</option>
+                            </select>
+                        </div>
+
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">Thông tin tự động</h6>
+                                <p class="card-text small">
+                                    <strong>Ngày đăng:</strong> @DateTime.Now.ToString("dd/MM/yyyy HH:mm")<br>
+                                    <strong>Lượt xem:</strong> 0
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Đăng Tin Tức
+                    </button>
+                    <a href="@Url.Action("News", "Admin")" class="btn btn-secondary">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

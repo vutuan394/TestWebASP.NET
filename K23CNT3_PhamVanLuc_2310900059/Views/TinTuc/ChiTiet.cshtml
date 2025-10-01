@@ -1,0 +1,73 @@
+﻿@model TinTuc
+@{
+    ViewData["Title"] = Model.TieuDe;
+}
+
+<div class="container mt-4">
+    <article class="news-detail">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Ảnh bài viết -->
+                @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                {
+                    <div class="text-center mb-4">
+                        <img src="~/images/tintuc/@Model.HinhAnh"
+                             class="img-fluid rounded"
+                             alt="@Model.TieuDe"
+                             onerror="this.style.display='none'">
+                    </div>
+                }
+
+                <!-- Tiêu đề và thông tin -->
+                <h1 class="mb-3 text-brown">@Model.TieuDe</h1>
+                <div class="d-flex justify-content-between align-items-center mb-4 text-muted">
+                    <div>
+                        <i class="fas fa-user"></i> @Model.TacGia
+                    </div>
+                    <div>
+                        <i class="fas fa-calendar"></i> @Model.NgayDang.ToString("dd/MM/yyyy")
+                        <span class="ms-3"><i class="fas fa-eye"></i> @Model.LuotXem lượt xem</span>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt -->
+                @if (!string.IsNullOrEmpty(Model.TomTat))
+                {
+                    <div class="alert alert-info">
+                        <strong>Tóm tắt:</strong> @Model.TomTat
+                    </div>
+                }
+
+                <!-- Nội dung -->
+                <div class="news-content">
+                    @Html.Raw(Model.NoiDung)
+                </div>
+
+                <!-- Nút quay lại -->
+                <div class="mt-5">
+                    <a href="@Url.Action("Index", "TinTuc")" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại danh sách tin tức
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+
+<style>
+    .news-content {
+        line-height: 1.8;
+        font-size: 1.1rem;
+    }
+
+        .news-content p {
+            margin-bottom: 1rem;
+        }
+
+        .news-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+</style>

@@ -1,0 +1,281 @@
+﻿@using Microsoft.EntityFrameworkCore
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Nội Thất</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <!-- Render section Styles nếu có -->
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brown">
+            <div class="container">
+                <!-- Logo và Search (bên trái) -->
+                <div class="d-flex align-items-center">
+                    <!-- Logo -->
+                    <a class="navbar-brand fw-bold me-3" href="@Url.Action("Index", "Home")">
+                        <i class="fas fa-couch me-2"></i>NỘI THẤT
+                    </a>
+
+                    <!-- Search Form - Hiển thị trên desktop -->
+                    <div class="d-none d-lg-block">
+                        <form class="d-flex" method="get" action="@Url.Action("SanPham", "Home")">
+                            <div class="input-group input-group-sm">
+                                <input type="text" name="search" class="form-control" placeholder="Tìm sản phẩm..." style="width: 220px;">
+                                <button class="btn btn-outline-light" type="submit">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Navbar Toggler -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Main Navigation (ở giữa) và User Section (bên phải) -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <!-- Main Navigation Menu -->
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Index", "Home")">
+                                <i class="fas fa-home me-1"></i>Trang Chủ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("SanPham", "Home")">
+                                <i class="fas fa-store me-1"></i>Sản Phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Index", "TinTuc")">
+                                <i class="fas fa-newspaper me-1"></i>Tin Tức
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-th-large me-1"></i>Danh Mục
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("SanPham", "Home", new { categoryId = 1 })">Sofa</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("SanPham", "Home", new { categoryId = 2 })">Ghế Thư Giãn</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("SanPham", "Home", new { categoryId = 3 })">Bàn</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("SanPham", "Home", new { categoryId = 4 })">Ghế</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("SanPham", "Home", new { categoryId = 5 })">Giường Nệm</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="@Url.Action("SanPham", "Home")">Tất Cả Danh Mục</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Search Form - Hiển thị trên mobile -->
+                        <li class="nav-item d-lg-none mt-2">
+                            <form method="get" action="@Url.Action("SanPham", "Home")">
+                                <div class="input-group input-group-sm">
+                                    <input type="text" name="search" class="form-control" placeholder="Tìm sản phẩm...">
+                                    <button class="btn btn-outline-light" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+
+                    <!-- User Section (bên phải) -->
+                    <ul class="navbar-nav">
+                        @if (!string.IsNullOrEmpty(Context.Session.GetString("UserId")))
+                        {
+                            var userRole = Context.Session.GetString("UserRole");
+                            var userName = Context.Session.GetString("UserName");
+                            var userId = Context.Session.GetString("UserId");
+
+                            // Lấy thông tin avatar từ database
+                            var context = Context.RequestServices.GetService<K23CNT3_PhamVanLuc_2310900059.Data.ApplicationDbContext>();
+                            var khachHang = context.KhachHang.FirstOrDefaultAsync(kh => kh.MaKH == userId).GetAwaiter().GetResult();
+                            var avatarUrl = "/images/avatars/default/default-avatar.jpg";
+                            if (khachHang != null && !string.IsNullOrEmpty(khachHang.HinhAnh))
+                            {
+                                avatarUrl = $"/images/avatars/{khachHang.HinhAnh}";
+                            }
+
+
+                            <!-- Cart Icon -->
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" href="@Url.Action("Index", "Cart")">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">
+                                        @{
+                                            try
+                                            {
+                                                var cartService = Context.RequestServices.GetService<K23CNT3_PhamVanLuc_2310900059.Services.CartService>();
+                                                var count = cartService?.GetCartCount() ?? 0;
+                                                @count
+                                            }
+                                            catch
+                                            {
+                                                <text>0</text>
+                                            }
+                                        }
+                                    </span>
+                                </a>
+                            </li>
+
+                            <!-- Admin Navigation -->
+                            @if (userRole == "Adm")
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-cog me-1"></i>
+                                        <span class="d-none d-lg-inline">Quản Trị</span>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" href="@Url.Action("Index", "Admin")"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("Products", "Admin")"><i class="fas fa-boxes me-2"></i>Sản Phẩm</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("Orders", "Admin")"><i class="fas fa-receipt me-2"></i>Đơn Hàng</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("Customers", "Admin")"><i class="fas fa-users me-2"></i>Khách Hàng</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("News", "Admin")"><i class="fas fa-newspaper me-2"></i>Tin Tức</a></li>
+                                    </ul>
+                                </li>
+                            }
+
+                            <!-- User Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                                    <img src="@avatarUrl" 
+                                         class="rounded-circle me-2" 
+                                         style="width: 32px; height: 32px; object-fit: cover;"
+                                         onerror="this.src='/images/avatars/default/default-avatar.jpg'"
+                                         alt="Avatar">
+                                    <span class="d-none d-lg-inline">@(userName != null && userName.Length > 10 ? userName.Substring(0, 10) + "..." : userName)</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <span class="dropdown-item-text small">
+                                            Xin chào, <strong>@userName</strong>
+                                            @if (userRole == "Adm")
+                                            {
+                                                <span class="badge bg-success ms-1">Admin</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-primary ms-1">Thành viên</span>
+                                            }
+                                        </span>
+                                    </li>
+                                    <li><hr class="dropdown-divider my-1"></li>
+
+                                    @if (userRole != "Adm")
+                                    {
+                                        <li>
+                                            <a class="dropdown-item" href="@Url.Action("Profile", "Account")">
+                                                <i class="fas fa-user me-2"></i>Tài Khoản
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="@Url.Action("Orders", "Account")">
+                                                <i class="fas fa-shopping-bag me-2"></i>Đơn Hàng
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="@Url.Action("Favorites", "Account")">
+                                                <i class="fas fa-heart me-2"></i>Yêu Thích
+                                                <span id="favoriteCount" class="badge bg-danger ms-1">
+                                                    @{
+                                                        try
+                                                        {
+                                                            var favoriteService = Context.RequestServices.GetService<K23CNT3_PhamVanLuc_2310900059.Services.FavoriteService>();
+                                                            var favCount = favoriteService?.GetFavoriteCount() ?? 0;
+                                                            @favCount
+                                                        }
+                                                        catch
+                                                        {
+                                                            <text>0</text>
+                                                        }
+                                                    }
+                                                </span>
+                                            </a>
+                                        </li>
+                                    }
+
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("ChangePassword", "Account")">
+                                            <i class="fas fa-lock me-2"></i>Đổi Mật Khẩu
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider my-1"></li>
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Đăng Xuất
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <!-- Cart Icon for guest -->
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" href="@Url.Action("Index", "Cart")">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">
+                                        @{
+                                            try
+                                            {
+                                                var cartService = Context.RequestServices.GetService<K23CNT3_PhamVanLuc_2310900059.Services.CartService>();
+                                                var count = cartService?.GetCartCount() ?? 0;
+                                                @count
+                                            }
+                                            catch
+                                            {
+                                                <text>0</text>
+                                            }
+                                        }
+                                    </span>
+                                </a>
+                            </li>
+
+                            <!-- Login/Register for guest -->
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Login", "Account")">
+                                    <i class="fas fa-sign-in-alt me-1"></i>
+                                    <span class="d-none d-lg-inline">Đăng Nhập</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Register", "Account")">
+                                    <i class="fas fa-user-plus me-1"></i>
+                                    <span class="d-none d-lg-inline">Đăng Ký</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - Nội Thất - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Render section Scripts nếu có -->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

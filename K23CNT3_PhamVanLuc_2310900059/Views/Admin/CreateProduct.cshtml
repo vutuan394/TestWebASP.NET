@@ -1,0 +1,137 @@
+﻿@model SanPham
+@{
+    ViewData["Title"] = "Thêm Sản Phẩm Mới";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Thêm Sản Phẩm Mới</h2>
+        <a href="@Url.Action("Products", "Admin")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="MaSP" class="form-label">Mã Sản Phẩm *</label>
+                            <input asp-for="MaSP" class="form-control" required />
+                            <span asp-validation-for="MaSP" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="TenSP" class="form-label">Tên Sản Phẩm *</label>
+                            <input asp-for="TenSP" class="form-control" required />
+                            <span asp-validation-for="TenSP" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MaLoai" class="form-label">Danh Mục *</label>
+                            <select asp-for="MaLoai" class="form-control" required>
+                                <option value="">Chọn danh mục</option>
+                                @foreach (var category in ViewBag.DanhMuc)
+                                {
+                                    <option value="@category.MaLoai">@category.TenLoai</option>
+                                }
+                            </select>
+                            <span asp-validation-for="MaLoai" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MaNCC" class="form-label">Nhà Cung Cấp</label>
+                            <select asp-for="MaNCC" class="form-control">
+                                <option value="">Chọn nhà cung cấp</option>
+                                @foreach (var supplier in ViewBag.NhaCungCap)
+                                {
+                                    <option value="@supplier.MaNCC">@supplier.TenNCC</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DonGia" class="form-label">Đơn Giá *</label>
+                            <input asp-for="DonGia" type="number" class="form-control" required />
+                            <span asp-validation-for="DonGia" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="SoLuongTon" class="form-label">Số Lượng Tồn *</label>
+                            <input asp-for="SoLuongTon" type="number" class="form-control" required />
+                            <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Hình Ảnh Sản Phẩm</label>
+                            <input type="file" name="hinhAnh" class="form-control" accept="image/*" />
+                            <small class="form-text text-muted">Chọn ảnh cho sản phẩm (JPEG, PNG, JPG)</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MoTa" class="form-label">Mô Tả</label>
+                            <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="MoTa" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="KichThuoc" class="form-label">Kích Thước</label>
+                                    <input asp-for="KichThuoc" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="MauSac" class="form-label">Màu Sắc</label>
+                                    <input asp-for="MauSac" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="ChatLieu" class="form-label">Chất Liệu</label>
+                                    <input asp-for="ChatLieu" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="XuatXu" class="form-label">Xuất Xứ</label>
+                                    <input asp-for="XuatXu" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="GhiChu" class="form-label">Ghi Chú</label>
+                    <textarea asp-for="GhiChu" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ChuongTrinhApDung" class="form-label">Chương Trình Áp Dụng</label>
+                    <textarea asp-for="ChuongTrinhApDung" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Thêm Sản Phẩm</button>
+                    <a href="@Url.Action("Products", "Admin")" class="btn btn-secondary">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

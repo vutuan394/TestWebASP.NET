@@ -8326,11 +8326,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
+      "projectUniqueName": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
       "projectName": "K23CNT3_PhamVanLuc_2310900059",
-      "projectPath": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
+      "projectPath": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
       "packagesPath": "C:\\Users\\TUAN\\.nuget\\packages\\",
-      "outputPath": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\obj\\",
+      "outputPath": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -29,11 +29,20 @@
             {
                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                     <div class="card h-100 product-card">
-                        <img src="~/images/products/@product.HinhAnh"
-                             class="card-img-top"
-                             alt="@product.TenSP"
-                             style="height: 200px; object-fit: cover;"
-                             onerror="this.src='/images/placeholder.jpg'">
+                        <div class="position-relative">
+                            <img src="~/images/products/@product.HinhAnh"
+                                 class="card-img-top"
+                                 alt="@product.TenSP"
+                                 style="height: 200px; object-fit: cover;"
+                                 onerror="this.src='/images/placeholder.jpg'">
+                            <!-- Nút yêu thích -->
+                            <button class="btn btn-sm favorite-toggle position-absolute top-0 end-0 m-2"
+                                    data-product-id="@product.MaSP"
+                                    title="Thêm vào yêu thích"
+                                    style="background: rgba(255,255,255,0.9); border-radius: 50%; width: 36px; height: 36px; border: 1px solid #dc3545;">
+                                <i class="far fa-heart text-danger"></i>
+                            </button>
+                        </div>
                         <div class="card-body">
                             <h5 class="card-title">@product.TenSP</h5>
                             <p class="card-text text-muted">@product.Loai?.TenLoai</p>

@@ -1,13 +1,53 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\",
+  "WorkspaceRootPath": "C:\\Project\\TestWebASP.NET\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\.net-hl\\k23cnt3_phamvanluc_2310900059\\k23cnt3_phamvanluc_2310900059\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\.net-hl\\k23cnt3_phamvanluc_2310900059\\k23cnt3_phamvanluc_2310900059\\k23cnt3_phamvanluc_2310900059.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\services\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\services\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\models\\yeuthich.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\models\\yeuthich.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\views\\home\\chitietsanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\views\\home\\chitietsanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\views\\home\\sanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\views\\home\\sanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\views\\account\\favorites.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\views\\account\\favorites.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|c:\\project\\testwebasp.net\\k23cnt3_phamvanluc_2310900059\\k23cnt3_phamvanluc_2310900059.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{FFB62F1A-8854-47C9-BFDA-3AC48FE53BBC}|K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj|solutionrelative:k23cnt3_phamvanluc_2310900059\\k23cnt3_phamvanluc_2310900059.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
@@ -18,34 +58,164 @@
       "DocumentGroups": [
         {
           "DockedWidth": 276,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 5,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAwwNQAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-03T16:01:51.719Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAAAGUAAABZAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "ChiTietSanPham.cshtml",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\ChiTietSanPham.cshtml",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\ChiTietSanPham.cshtml",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\ChiTietSanPham.cshtml",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\ChiTietSanPham.cshtml",
+              "ViewState": "AgIAAMcBAAAAAAAAAAAiwO0BAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-01T03:22:52.677Z",
+              "WhenOpened": "2025-10-03T16:00:19.941Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAADwv0EAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-03T15:53:59.339Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SanPham.cshtml",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\SanPham.cshtml",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\SanPham.cshtml",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\SanPham.cshtml",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Views\\Home\\SanPham.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAiwIkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-03T15:49:11.11Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAALsAAAAAAAAAAAAIwNUAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-03T15:47:28.164Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAALwBAAAAAAAAAADwv9wBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-03T15:45:38.484Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "YeuThich.cs",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Models\\YeuThich.cs",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Models\\YeuThich.cs",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Models\\YeuThich.cs",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Models\\YeuThich.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-03T15:41:26.509Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Program.cs",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Program.cs",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Program.cs",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Program.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-03T15:25:19.906Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FavoriteService.cs",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Services\\FavoriteService.cs",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Services\\FavoriteService.cs",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Services\\FavoriteService.cs",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Services\\FavoriteService.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAwwJ8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-03T15:24:27.396Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Favorites.cshtml",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Account\\Favorites.cshtml",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Views\\Account\\Favorites.cshtml",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Views\\Account\\Favorites.cshtml",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Views\\Account\\Favorites.cshtml",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAowH4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-03T15:23:44.515Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAgwCcBAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-03T15:10:32.236Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "K23CNT3_PhamVanLuc_2310900059.csproj",
-              "DocumentMoniker": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
+              "DocumentMoniker": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
               "RelativeDocumentMoniker": "K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
-              "ToolTip": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
+              "ToolTip": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
               "RelativeToolTip": "K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAiwBMAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2025-09-30T03:57:22.173Z",
               "EditorCaption": ""

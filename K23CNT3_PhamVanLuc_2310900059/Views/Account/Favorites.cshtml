@@ -1,58 +1,126 @@
-﻿@section Scripts {
+﻿@model IEnumerable<SanPham>
+@{
+    ViewData["Title"] = "Sản Phẩm Yêu Thích";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-brown mb-4">Sản Phẩm Yêu Thích</h2>
+
+            @if (Model.Any())
+            {
+                <div class="row">
+                    @foreach (var product in Model)
+                    {
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="card h-100 product-card">
+                                <img src="~/images/products/@product.HinhAnh"
+                                     class="card-img-top"
+                                     alt="@product.TenSP"
+                                     style="height: 250px; object-fit: cover;"
+                                     onerror="this.src='/images/placeholder.jpg'">
+                                <div class="card-body">
+                                    <h5 class="card-title">@product.TenSP</h5>
+                                    <p class="card-text text-muted">@product.Loai?.TenLoai</p>
+                                    <p class="card-text">@product.MoTa</p>
+                                    <p class="card-text text-primary fw-bold">@product.DonGia.ToString("N0") ₫</p>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <a href="@Url.Action("ChiTietSanPham", "Home", new { id = product.MaSP })"
+                                           class="btn btn-outline-primary btn-sm">Xem Chi Tiết</a>
+                                        <button class="btn btn-outline-danger btn-sm favorite-btn"
+                                                data-product-id="@product.MaSP"
+                                                title="Xóa khỏi yêu thích">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm w-100 mt-2 add-to-cart"
+                                            data-product-id="@product.MaSP">
+                                        <i class="fas fa-cart-plus me-1"></i>Thêm Vào Giỏ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-heart-broken fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">Chưa có sản phẩm yêu thích</h4>
+                    <p class="text-muted">Hãy thêm sản phẩm vào danh sách yêu thích của bạn!</p>
+                    <a href="@Url.Action("SanPham", "Home")" class="btn btn-primary">Khám Phá Sản Phẩm</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
     <script>
-        // Xóa khỏi yêu thích
-        $('.favorite-btn').click(function() {
-            var productId = $(this).data('product-id');
-            var button = $(this);
+        $(document).ready(function() {
+            // Xử lý xóa khỏi yêu thích
+            $('.favorite-btn').click(function() {
+                var productId = $(this).data('product-id');
+                var button = $(this);
+                var productCard = button.closest('.col-lg-4');
 
-            $.post('@Url.Action("ToggleFavorite", "Account")', { maSP: productId }, function(response) {
-                if (response.success) {
-                    // Tìm phần tử cha và ẩn đi
-                    button.closest('.col-lg-4').fadeOut(300, function() {
-                        $(this).remove();
+                $.post('@Url.Action("ToggleFavorite", "Account")', { maSP: productId }, function(response) {
+                    if (response.success) {
+                        // Hiệu ứng mờ dần và xóa
+                        productCard.fadeOut(300, function() {
+                            $(this).remove();
 
-                        // Kiểm tra nếu không còn sản phẩm nào thì hiển thị thông báo
-                        if ($('.product-card').length === 0) {
-                            location.reload(); // Reload trang để hiển thị thông báo trống
-                        }
-                    });
-                } else {
-                    alert(response.message);
-                }
-            }).fail(function() {
-                alert('Có lỗi xảy ra, vui lòng thử lại!');
+                            // Kiểm tra nếu không còn sản phẩm nào
+                            if ($('.product-card').length === 0) {
+                                location.reload();
+                            }
+                        });
+
+                        // Cập nhật số lượng yêu thích trong header
+                        $('#favoriteCount').text(response.favoriteCount);
+                    } else {
+                        alert(response.message);
+                    }
+                }).fail(function() {
+                    alert('Có lỗi xảy ra, vui lòng thử lại!');
+                });
             });
-        });
 
-        // Thêm vào giỏ hàng
-        $('.add-to-cart').click(function() {
-            var productId = $(this).data('product-id');
-            var button = $(this);
+            // Xử lý thêm vào giỏ hàng
+            $('.add-to-cart').click(function() {
+                var productId = $(this).data('product-id');
+                var button = $(this);
 
-            $.post('@Url.Action("AddToCart", "Cart")', {
-                maSP: productId,
-                quantity: 1
-            }, function(response) {
-                if (response.success) {
-                    // Hiển thị thông báo
-                    alert(response.message);
-                    // Cập nhật số lượng giỏ hàng
-                    $('#cartCount').text(response.cartCount);
+                $.post('@Url.Action("AddToCart", "Cart")', {
+                    maSP: productId,
+                    quantity: 1
+                }, function(response) {
+                    if (response.success) {
+                        // Hiển thị thông báo
+                        showToast(response.message, 'success');
 
-                    // Thêm hiệu ứng cho button
-                    button.html('<i class="fas fa-check"></i>');
-                    button.removeClass('btn-primary').addClass('btn-success');
+                        // Cập nhật số lượng giỏ hàng
+                        $('#cartCount').text(response.cartCount);
 
-                    // Reset sau 2 giây
-                    setTimeout(function() {
-                        button.html('<i class="fas fa-cart-plus"></i>');
-                        button.removeClass('btn-success').addClass('btn-primary');
-                    }, 2000);
-                } else {
-                    alert(response.message);
-                }
-            }).fail(function() {
-                alert('Có lỗi xảy ra khi thêm vào giỏ hàng!');
+                        // Hiệu ứng cho button
+                        button.html('<i class="fas fa-check"></i> Đã Thêm');
+                        button.removeClass('btn-primary').addClass('btn-success');
+
+                        // Reset sau 2 giây
+                        setTimeout(function() {
+                            button.html('<i class="fas fa-cart-plus"></i> Thêm Vào Giỏ');
+                            button.removeClass('btn-success').addClass('btn-primary');
+                        }, 2000);
+                    } else {
+                        showToast(response.message, 'error');
+                    }
+                }).fail(function() {
+                    showToast('Có lỗi xảy ra khi thêm vào giỏ hàng!', 'error');
+                });
             });
         });
     </script>

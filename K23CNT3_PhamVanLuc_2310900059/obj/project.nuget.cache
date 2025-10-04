@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "cG9I2+jeN2U=",
+  "dgSpecHash": "nidqnv+6iDE=",
   "success": true,
-  "projectFilePath": "C:\\.NET-HL\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
+  "projectFilePath": "C:\\Project\\TestWebASP.NET\\K23CNT3_PhamVanLuc_2310900059\\K23CNT3_PhamVanLuc_2310900059.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\TUAN\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\TUAN\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

@@ -6,6 +6,22 @@
 <div class="container-fluid">
     <h2 class="mb-4">Quản Lý Khách Hàng</h2>
 
+    <!-- Hiển thị thông báo -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
     <div class="card">
         <div class="card-body">
             <div class="table-responsive">
@@ -36,11 +52,29 @@
                                     </span>
                                 </td>
                                 <td>
+                                    <!-- NÚT THÔNG TIN -->
+                                    <a href="@Url.Action("CustomerDetail", "Admin", new { id = customer.MaKH })"
+                                       class="btn btn-sm btn-info mb-1" title="Xem thông tin chi tiết">
+                                        <i class="fas fa-info-circle"></i> Thông Tin
+                                    </a>
+
+                                    <!-- Nút Khóa/Mở khóa -->
                                     <form method="post" action="@Url.Action("UpdateCustomerStatus", "Admin")" class="d-inline">
                                         <input type="hidden" name="maKH" value="@customer.MaKH" />
                                         <input type="hidden" name="tinhTrang" value="@(customer.TinhTrang == "Active" ? "Blocked" : "Active")" />
-                                        <button type="submit" class="btn btn-sm btn-@(customer.TinhTrang == "Active" ? "warning" : "success")">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-@(customer.TinhTrang == "Active" ? "warning" : "success") mb-1">
                                             @(customer.TinhTrang == "Active" ? "Khóa" : "Mở Khóa")
+                                        </button>
+                                    </form>
+
+                                    <!-- Nút Xóa - FORM SỬA LẠI -->
+                                    <form method="post" action="@Url.Action("DeleteCustomer", "Admin")" class="d-inline"
+                                          onsubmit="return confirm('Xóa khách hàng @customer.MaKH - @customer.HoTen?');">
+                                        <input type="hidden" name="maKH" value="@customer.MaKH" />
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger mb-1">
+                                            <i class="fas fa-trash"></i> Xóa
                                         </button>
                                     </form>
                                 </td>

@@ -94,17 +94,10 @@
                         {
                             var userRole = Context.Session.GetString("UserRole");
                             var userName = Context.Session.GetString("UserName");
-                            var userId = Context.Session.GetString("UserId");
+                            var currentUserId = Context.Session.GetString("UserId");
 
-                            // Lấy thông tin avatar từ database
-                            var context = Context.RequestServices.GetService<K23CNT3_PhamVanLuc_2310900059.Data.ApplicationDbContext>();
-                            var khachHang = context.KhachHang.FirstOrDefaultAsync(kh => kh.MaKH == userId).GetAwaiter().GetResult();
+                            <!-- Avatar đơn giản -->
                             var avatarUrl = "/images/avatars/default/default-avatar.jpg";
-                            if (khachHang != null && !string.IsNullOrEmpty(khachHang.HinhAnh))
-                            {
-                                avatarUrl = $"/images/avatars/{khachHang.HinhAnh}";
-                            }
-
 
                             <!-- Cart Icon -->
                             <li class="nav-item">
@@ -148,8 +141,8 @@
                             <!-- User Dropdown -->
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-                                    <img src="@avatarUrl" 
-                                         class="rounded-circle me-2" 
+                                    <img src="@avatarUrl"
+                                         class="rounded-circle me-2"
                                          style="width: 32px; height: 32px; object-fit: cover;"
                                          onerror="this.src='/images/avatars/default/default-avatar.jpg'"
                                          alt="Avatar">
@@ -191,7 +184,7 @@
                                                         try
                                                         {
                                                             var favoriteService = Context.RequestServices.GetService<K23CNT3_PhamVanLuc_2310900059.Services.FavoriteService>();
-                                                            var favCount = favoriteService?.GetFavoriteCount() ?? 0;
+                                                            var favCount = favoriteService?.GetFavoriteCount(currentUserId) ?? 0;
                                                             @favCount
                                                         }
                                                         catch
@@ -265,9 +258,161 @@
         @RenderBody()
     </main>
 
-    <footer class="border-top footer text-muted">
+            <!-- Newsletter Section -->
+    <div class="newsletter-section py-5">
         <div class="container">
-            &copy; 2024 - Nội Thất - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h4 class="fw-bold text-brown mb-2">Đăng ký nhận tin</h4>
+                    <p class="text-muted mb-0">Nhận thông tin mới nhất về sản phẩm và khuyến mãi</p>
+                </div>
+                <div class="col-lg-6">
+                    <form class="d-flex gap-2">
+                        <input type="email" class="form-control" placeholder="Nhập email của bạn...">
+                        <button type="submit" class="btn btn-primary px-4">Đăng ký</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        <!-- Main Footer -->
+        <div class="main-footer py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Doanh nghiệp Section -->
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white fw-bold mb-3">DOANH NGHIỆP</h5>
+                        <ul class="footer-links list-unstyled">
+                            <li class="mb-2">
+                                <a href="#" class="text-muted text-decoration-none footer-link">
+                                    <i class="fas fa-chevron-right me-2 small"></i>Giới thiệu Doanh nghiệp
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#" class="text-muted text-decoration-none footer-link">
+                                    <i class="fas fa-chevron-right me-2 small"></i>Chính sách bảo mật
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#" class="text-muted text-decoration-none footer-link">
+                                    <i class="fas fa-chevron-right me-2 small"></i>Hệ thống Showroom
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#" class="text-muted text-decoration-none footer-link">
+                                    <i class="fas fa-chevron-right me-2 small"></i>Hướng dẫn mua hàng
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#" class="text-muted text-decoration-none footer-link">
+                                    <i class="fas fa-chevron-right me-2 small"></i>Bảo hành - Đổi trả
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hỗ trợ & Showroom -->
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white fw-bold mb-3">HỖ TRỢ & KẾT NỐI</h5>
+                        <div class="contact-info">
+                            <div class="phone-numbers mb-3">
+                                <div class="mb-1">Mua hàng: <strong>0988026969</strong></div>
+                                <div class="mb-1">CSKH: <strong>0988026969</strong></div>
+                                <div class="mb-1">Bảo hành: <strong>0988026969</strong></div>
+                                <small class="store-hours">(08:30 – 22:00)</small>
+                            </div>
+
+                            <div class="address-info">
+                                <h6 class="text-brown mb-2">Showroom Hà Nội:</h6>
+                                <p class="small text-muted mb-2">
+                                    DLBM 56- Phần khu Dại Lộ 4 Mùa Ocenpark 2 & 3<br>
+                                    Vinhomes Ocenpak, Văn Giang, Hưng Yên
+                                </p>
+                                <p class="store-hours small">Thời gian mở cửa: 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin tư vấn -->
+                    <div class="col-lg-4 col-md-6">
+                        <h5 class="text-white fw-bold mb-3">THÔNG TIN TƯ VẤN</h5>
+                        <form class="consultation-form">
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <input type="text" class="form-control" placeholder="Tên bạn *">
+                                </div>
+                                <div class="col-12">
+                                    <input type="email" class="form-control" placeholder="Email *">
+                                </div>
+                                <div class="col-12">
+                                    <input type="tel" class="form-control" placeholder="Điện thoại *">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="3" placeholder="Nội dung *"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100">Gửi thông tin</button>
+                                </div>
+                                <div class="col-12">
+                                    <small class="text-muted">* Thông tin bắt buộc</small>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Brand & Social -->
+                    <div class="col-lg-2 col-md-6">
+                        <div class="footer-brand mb-3">
+                            <a href="@Url.Action("Index", "Home")" class="d-flex align-items-center text-decoration-none">
+                                <i class="fas fa-couch fa-2x text-brown me-2"></i>
+                                <span class="h5 fw-bold text-white mb-0">NỘI THẤT</span>
+                            </a>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            NỘI THẤT HOÀN MY CAM KẾT chất lượng và dịch vụ tốt nhất.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-link me-2">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link me-2">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link me-2">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="copyright-section py-3 bg-darker">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="text-muted mb-0 small">
+                            &copy; 2024 <strong class="text-brown">Nội Thất Hoàn My</strong>.
+                            Tất cả các quyền được bảo lưu.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="payment-methods">
+                            <span class="text-muted small me-2">Chấp nhận thanh toán:</span>
+                            <i class="fab fa-cc-visa text-muted me-2"></i>
+                            <i class="fab fa-cc-mastercard text-muted me-2"></i>
+                            <i class="fab fa-cc-paypal text-muted me-2"></i>
+                            <i class="fas fa-qrcode text-muted"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </footer>
 

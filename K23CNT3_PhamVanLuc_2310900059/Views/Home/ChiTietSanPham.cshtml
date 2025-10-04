@@ -99,10 +99,18 @@
                                         <small class="text-muted">Còn @Model.SoLuongTon sản phẩm</small>
                                     </div>
                                     <div class="col-md-8 mb-3">
-                                        <button type="button" class="btn btn-primary btn-lg w-100 mb-2" onclick="addToCart('@Model.MaSP')">
-                                            <i class="fas fa-shopping-cart"></i> Thêm vào giỏ hàng
-                                        </button>
-                                        <button type="button" class="btn btn-outline-primary btn-lg w-100" onclick="buyNow('@Model.MaSP')">
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-primary btn-lg flex-fill" onclick="addToCart('@Model.MaSP')">
+                                                <i class="fas fa-shopping-cart"></i> Thêm vào giỏ hàng
+                                            </button>
+                                            <!-- Nút yêu thích lớn -->
+                                            <button class="btn btn-outline-danger btn-lg favorite-toggle"
+                                                    data-product-id="@Model.MaSP"
+                                                    title="Thêm vào yêu thích">
+                                                <i class="far fa-heart"></i>
+                                            </button>
+                                        </div>
+                                        <button type="button" class="btn btn-outline-primary btn-lg w-100 mt-2" onclick="buyNow('@Model.MaSP')">
                                             <i class="fas fa-bolt"></i> Mua ngay
                                         </button>
                                     </div>
@@ -277,11 +285,20 @@
                     {
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                             <div class="card h-100 product-card">
-                                <img src="~/images/products/@(product.HinhAnh ?? "default.jpg")"
-                                     class="card-img-top"
-                                     alt="@product.TenSP"
-                                     style="height: 200px; object-fit: cover;"
-                                     onerror="this.src='/images/placeholder.jpg'">
+                                <div class="position-relative">
+                                    <img src="~/images/products/@(product.HinhAnh ?? "default.jpg")"
+                                         class="card-img-top"
+                                         alt="@product.TenSP"
+                                         style="height: 200px; object-fit: cover;"
+                                         onerror="this.src='/images/placeholder.jpg'">
+                                    <!-- Nút yêu thích -->
+                                    <button class="btn btn-sm favorite-toggle position-absolute top-0 end-0 m-2"
+                                            data-product-id="@product.MaSP"
+                                            title="Thêm vào yêu thích"
+                                            style="background: rgba(255,255,255,0.9); border-radius: 50%; width: 36px; height: 36px; border: 1px solid #dc3545;">
+                                        <i class="far fa-heart text-danger"></i>
+                                    </button>
+                                </div>
                                 <div class="card-body">
                                     <h6 class="card-title">@product.TenSP</h6>
                                     <p class="card-text text-primary fw-bold">@product.DonGia.ToString("N0") ₫</p>
@@ -400,6 +417,19 @@
                 showAlert('warning', 'Số lượng không được vượt quá ' + maxQuantity);
             }
         });
+
+        // Khởi tạo nút yêu thích cho trang chi tiết
+        $(document).ready(function() {
+            // Kiểm tra trạng thái yêu thích cho sản phẩm chính
+            var favoriteButton = $('.favorite-toggle[data-product-id="@Model.MaSP"]');
+            $.post('/Account/CheckFavoriteStatus', { maSP: '@Model.MaSP' }, function(response) {
+                if (response.success && response.isFavorite) {
+                    favoriteButton.removeClass('btn-outline-danger').addClass('btn-danger');
+                    favoriteButton.html('<i class="fas fa-heart"></i>');
+                    favoriteButton.attr('title', 'Xóa khỏi yêu thích');
+                }
+            });
+        });
     </script>
 
     <style>
@@ -440,5 +470,25 @@
         .warranty-info li {
             margin-bottom: 0.5rem;
         }
+
+        /* Style cho nút yêu thích */
+        .favorite-toggle {
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+            .favorite-toggle:hover {
+                transform: scale(1.1);
+            }
+
+            .favorite-toggle.btn-danger {
+                background-color: #dc3545 !important;
+                border-color: #dc3545 !important;
+            }
+
+            .favorite-toggle.btn-outline-danger {
+                background-color: rgba(255,255,255,0.9) !important;
+                color: #dc3545;
+            }
     </style>
 }

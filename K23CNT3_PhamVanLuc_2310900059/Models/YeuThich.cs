@@ -5,10 +5,10 @@
         public int MaYeuThich { get; set; }
         public string? MaKH { get; set; }
         public string? MaSP { get; set; }
-        public DateTime NgayThem { get; set; }
+        public DateTime NgayThem { get; set; } = DateTime.Now;
 
         // Navigation properties
-        public KhachHang? KhachHang { get; set; }
-        public SanPham? SanPham { get; set; }
+        public virtual KhachHang? KhachHang { get; set; }
+        public virtual SanPham? SanPham { get; set; }
     }
 }

@@ -31,12 +31,10 @@ namespace K23CNT3_PhamVanLuc_2310900059.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaCT"));
 
                     b.Property<string>("MaHD")
-                        .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("MaSP")
-                        .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
@@ -392,19 +390,92 @@ namespace K23CNT3_PhamVanLuc_2310900059.Migrations
                     b.ToTable("SanPham");
                 });
 
+            modelBuilder.Entity("K23CNT3_PhamVanLuc_2310900059.Models.TinTuc", b =>
+                {
+                    b.Property<int>("MaTinTuc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaTinTuc"));
+
+                    b.Property<string>("HinhAnh")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("LuotXem")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("NgayDang")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NoiDung")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TacGia")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("TieuDe")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("TomTat")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("TrangThai")
+                        .HasColumnType("bit");
+
+                    b.HasKey("MaTinTuc");
+
+                    b.ToTable("TinTuc");
+                });
+
+            modelBuilder.Entity("K23CNT3_PhamVanLuc_2310900059.Models.YeuThich", b =>
+                {
+                    b.Property<int>("MaYeuThich")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaYeuThich"));
+
+                    b.Property<string>("MaKH")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("MaSP")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime>("NgayThem")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.HasKey("MaYeuThich");
+
+                    b.HasIndex("MaSP");
+
+                    b.HasIndex("MaKH", "MaSP")
+                        .IsUnique()
+                        .HasFilter("[MaKH] IS NOT NULL AND [MaSP] IS NOT NULL");
+
+                    b.ToTable("YeuThich");
+                });
+
             modelBuilder.Entity("K23CNT3_PhamVanLuc_2310900059.Models.CTHoaDon", b =>
                 {
                     b.HasOne("K23CNT3_PhamVanLuc_2310900059.Models.HoaDon", "HoaDon")
                         .WithMany("CTHoaDons")
-                        .HasForeignKey("MaHD")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("MaHD");
 
                     b.HasOne("K23CNT3_PhamVanLuc_2310900059.Models.SanPham", "SanPham")
                         .WithMany()
-                        .HasForeignKey("MaSP")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("MaSP");
 
                     b.Navigation("HoaDon");
 
@@ -502,6 +573,23 @@ namespace K23CNT3_PhamVanLuc_2310900059.Migrations
                     b.Navigation("Loai");
 
                     b.Navigation("NhaCungCap");
+                });
+
+            modelBuilder.Entity("K23CNT3_PhamVanLuc_2310900059.Models.YeuThich", b =>
+                {
+                    b.HasOne("K23CNT3_PhamVanLuc_2310900059.Models.KhachHang", "KhachHang")
+                        .WithMany()
+                        .HasForeignKey("MaKH")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("K23CNT3_PhamVanLuc_2310900059.Models.SanPham", "SanPham")
+                        .WithMany()
+                        .HasForeignKey("MaSP")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("KhachHang");
+
+                    b.Navigation("SanPham");
                 });
 
             modelBuilder.Entity("K23CNT3_PhamVanLuc_2310900059.Models.HoaDon", b =>

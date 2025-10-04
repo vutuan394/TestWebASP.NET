@@ -17,141 +17,145 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = K23CNT3_PhamVanLuc_2310900059
 build_property.RootNamespace = K23CNT3_PhamVanLuc_2310900059
-build_property.ProjectDir = C:\.NET-HL\K23CNT3_PhamVanLuc_2310900059\K23CNT3_PhamVanLuc_2310900059\
+build_property.ProjectDir = C:\Project\TestWebASP.NET\K23CNT3_PhamVanLuc_2310900059\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\.NET-HL\K23CNT3_PhamVanLuc_2310900059\K23CNT3_PhamVanLuc_2310900059
+build_property.MSBuildProjectDirectory = C:\Project\TestWebASP.NET\K23CNT3_PhamVanLuc_2310900059
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Account/ChangePassword.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Account/ChangePassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxDaGFuZ2VQYXNzd29yZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Account/Favorites.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Account/Favorites.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxGYXZvcml0ZXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Account/Login.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Account/Orders.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Account/Orders.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxPcmRlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Account/Profile.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Account/Profile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Account/Register.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Account/_AccountMenu.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Account/_AccountMenu.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxfQWNjb3VudE1lbnUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/CreateNews.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/CreateNews.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlTmV3cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/CreateProduct.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/CreateProduct.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlUHJvZHVjdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Customers.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/CustomerDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3VzdG9tZXJEZXRhaWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Customers.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3VzdG9tZXJzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/EditNews.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/EditNews.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdE5ld3MuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/EditProduct.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/EditProduct.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdFByb2R1Y3QuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Index.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/News.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/News.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTmV3cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/OrderDetail.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/OrderDetail.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT3JkZXJEZXRhaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Orders.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Orders.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT3JkZXJzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Products.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Admin/Products.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUHJvZHVjdHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Cart/Checkout.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Cart/Checkout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxDaGVja291dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Cart/Index.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Cart/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Cart/OrderSuccess.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Cart/OrderSuccess.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxPcmRlclN1Y2Nlc3MuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Home/ChiTietSanPham.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Home/ChiTietSanPham.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDaGlUaWV0U2FuUGhhbS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Home/Index.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Home/Privacy.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Home/SanPham.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Home/SanPham.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTYW5QaGFtLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Shared/Components/TinTucMoi/Default.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Shared/Components/TinTucMoi/Default.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcVGluVHVjTW9pXERlZmF1bHQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Shared/Error.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/TinTuc/ChiTiet.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/TinTuc/ChiTiet.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGluVHVjXENoaVRpZXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/TinTuc/Index.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/TinTuc/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGluVHVjXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/_ViewImports.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/_ViewStart.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/.NET-HL/K23CNT3_PhamVanLuc_2310900059/K23CNT3_PhamVanLuc_2310900059/Views/Shared/_Layout.cshtml]
+[C:/Project/TestWebASP.NET/K23CNT3_PhamVanLuc_2310900059/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-ax7v2isaga

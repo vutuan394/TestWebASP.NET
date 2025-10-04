@@ -45,6 +45,9 @@ namespace K23CNT3_PhamVanLuc_2310900059.Controllers
                 HttpContext.Session.SetString("UserName", khachHang.HoTen ?? "");
                 HttpContext.Session.SetString("UserRole", "Customer");
 
+                // Đồng bộ yêu thích từ session vào database
+                await _favoriteService.SyncFavorites(khachHang.MaKH);
+
                 return RedirectToAction("Index", "Home");
             }
 
@@ -398,69 +401,77 @@ namespace K23CNT3_PhamVanLuc_2310900059.Controllers
             return View(hoaDon);
         }
 
+        // Trong AccountController.cs - cập nhật các method sau:
+
         // GET: Sản phẩm yêu thích
         public async Task<IActionResult> Favorites()
         {
             var userId = HttpContext.Session.GetString("UserId");
-            if (string.IsNullOrEmpty(userId))
-            {
-                return RedirectToAction("Login");
-            }
 
-            var favoriteIds = _favoriteService.GetFavorites();
-            var sanPhams = await _context.SanPham
-                .Where(sp => favoriteIds.Contains(sp.MaSP) && sp.TinhTrang == true)
-                .Include(sp => sp.Loai)
-                .ToListAsync();
+            List<SanPham> sanPhams;
+
+            if (!string.IsNullOrEmpty(userId))
+            {
+                // Lấy từ database cho user đã đăng nhập
+                var favoriteIds = await _favoriteService.GetFavoritesFromDatabase(userId);
+                sanPhams = await _context.SanPham
+                    .Where(sp => favoriteIds.Contains(sp.MaSP) && sp.TinhTrang == true)
+                    .Include(sp => sp.Loai)
+                    .Include(sp => sp.NhaCungCap)
+                    .ToListAsync();
+            }
+            else
+            {
+                // Lấy từ session cho khách vãng lai
+                var favoriteIds = _favoriteService.GetFavorites();
+                sanPhams = await _context.SanPham
+                    .Where(sp => favoriteIds.Contains(sp.MaSP) && sp.TinhTrang == true)
+                    .Include(sp => sp.Loai)
+                    .Include(sp => sp.NhaCungCap)
+                    .ToListAsync();
+            }
 
             return View(sanPhams);
         }
 
         // POST: Thêm/Xóa sản phẩm yêu thích
         [HttpPost]
-        public IActionResult ToggleFavorite(string maSP)
+        public async Task<IActionResult> ToggleFavorite(string maSP)
         {
             var userId = HttpContext.Session.GetString("UserId");
-            if (string.IsNullOrEmpty(userId))
-            {
-                return Json(new { success = false, message = "Vui lòng đăng nhập" });
-            }
 
-            if (_favoriteService.IsFavorite(maSP))
+            var isCurrentlyFavorite = await _favoriteService.IsFavorite(maSP, userId);
+
+            if (isCurrentlyFavorite)
             {
-                _favoriteService.RemoveFromFavorites(maSP);
+                await _favoriteService.RemoveFromFavorites(maSP, userId);
                 return Json(new
                 {
                     success = true,
                     message = "Đã xóa khỏi yêu thích",
                     isFavorite = false,
-                    favoriteCount = _favoriteService.GetFavoriteCount()
+                    favoriteCount = _favoriteService.GetFavoriteCount(userId) // Sử dụng synchronous method
                 });
             }
             else
             {
-                _favoriteService.AddToFavorites(maSP);
+                await _favoriteService.AddToFavorites(maSP, userId);
                 return Json(new
                 {
                     success = true,
                     message = "Đã thêm vào yêu thích",
                     isFavorite = true,
-                    favoriteCount = _favoriteService.GetFavoriteCount()
+                    favoriteCount = _favoriteService.GetFavoriteCount(userId) // Sử dụng synchronous method
                 });
             }
         }
 
         // GET: Kiểm tra trạng thái yêu thích của sản phẩm
         [HttpPost]
-        public IActionResult CheckFavoriteStatus(string maSP)
+        public async Task<IActionResult> CheckFavoriteStatus(string maSP)
         {
             var userId = HttpContext.Session.GetString("UserId");
-            if (string.IsNullOrEmpty(userId))
-            {
-                return Json(new { success = false, isFavorite = false });
-            }
-
-            var isFavorite = _favoriteService.IsFavorite(maSP);
+            var isFavorite = await _favoriteService.IsFavorite(maSP, userId);
             return Json(new { success = true, isFavorite = isFavorite });
         }
     }

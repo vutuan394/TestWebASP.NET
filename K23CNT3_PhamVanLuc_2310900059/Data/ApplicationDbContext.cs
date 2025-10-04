@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿// File: Data/ApplicationDbContext.cs
+using Microsoft.EntityFrameworkCore;
 using K23CNT3_PhamVanLuc_2310900059.Models;
 
 namespace K23CNT3_PhamVanLuc_2310900059.Data
@@ -23,6 +24,7 @@ namespace K23CNT3_PhamVanLuc_2310900059.Data
         public DbSet<ManHinh> ManHinh { get; set; }
         public DbSet<Quyen> Quyen { get; set; }
         public DbSet<TinTuc> TinTuc { get; set; }
+        public DbSet<YeuThich> YeuThich { get; set; } // THÊM DÒNG NÀY
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -42,6 +44,7 @@ namespace K23CNT3_PhamVanLuc_2310900059.Data
             modelBuilder.Entity<ManHinh>().HasKey(mh => mh.MaMH);
             modelBuilder.Entity<Quyen>().HasKey(q => q.MaQuyen);
             modelBuilder.Entity<TinTuc>().HasKey(t => t.MaTinTuc);
+            modelBuilder.Entity<YeuThich>().HasKey(yt => yt.MaYeuThich); // THÊM DÒNG NÀY
 
             // Cấu hình Identity columns
             modelBuilder.Entity<Loai>()
@@ -63,41 +66,16 @@ namespace K23CNT3_PhamVanLuc_2310900059.Data
             modelBuilder.Entity<Quyen>()
                 .Property(q => q.MaQuyen)
                 .ValueGeneratedOnAdd();
-            modelBuilder.Entity<TinTuc>() 
+
+            modelBuilder.Entity<TinTuc>()
                 .Property(t => t.MaTinTuc)
                 .ValueGeneratedOnAdd();
 
+            modelBuilder.Entity<YeuThich>() // THÊM ĐOẠN NÀY
+                .Property(yt => yt.MaYeuThich)
+                .ValueGeneratedOnAdd();
 
             // Cấu hình precision cho các trường decimal
-            modelBuilder.Entity<TinTuc>(entity =>
-            {
-                entity.Property(t => t.TieuDe)
-                    .IsRequired()
-                    .HasMaxLength(255);
-
-                entity.Property(t => t.TomTat)
-                    .HasMaxLength(500);
-
-                entity.Property(t => t.NoiDung)
-                    .IsRequired();
-
-                entity.Property(t => t.HinhAnh)
-                    .HasMaxLength(255)
-                    .HasDefaultValue("default-news.jpg");
-
-                entity.Property(t => t.TacGia)
-                    .HasMaxLength(100)
-                    .HasDefaultValue("Administrator");
-
-                entity.Property(t => t.LuotXem)
-                    .HasDefaultValue(0);
-
-                entity.Property(t => t.TrangThai)
-                    .HasDefaultValue(true);
-
-                entity.Property(t => t.NgayDang)
-                    .HasDefaultValueSql("GETDATE()");
-            });
             modelBuilder.Entity<HoaDon>()
                 .Property(hd => hd.TongTien)
                 .HasPrecision(18, 2);
@@ -239,7 +217,15 @@ namespace K23CNT3_PhamVanLuc_2310900059.Data
                 .Property(mh => mh.TenMH)
                 .HasMaxLength(15);
 
-            // Cấu hình mối quan hệ - ĐƠN GIẢN HÓA để tránh lỗi
+            modelBuilder.Entity<YeuThich>() // THÊM ĐOẠN NÀY
+                .Property(yt => yt.MaKH)
+                .HasMaxLength(10);
+
+            modelBuilder.Entity<YeuThich>()
+                .Property(yt => yt.MaSP)
+                .HasMaxLength(10);
+
+            // Cấu hình mối quan hệ
             modelBuilder.Entity<SanPham>()
                 .HasOne(sp => sp.Loai)
                 .WithMany(l => l.SanPhams)
@@ -305,6 +291,24 @@ namespace K23CNT3_PhamVanLuc_2310900059.Data
                 .WithMany(n => n.Quyens)
                 .HasForeignKey(q => q.MaNhom);
 
+            // Cấu hình cho bảng YeuThich - THÊM ĐOẠN NÀY
+            modelBuilder.Entity<YeuThich>()
+                .HasOne(yt => yt.KhachHang)
+                .WithMany()
+                .HasForeignKey(yt => yt.MaKH)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<YeuThich>()
+                .HasOne(yt => yt.SanPham)
+                .WithMany()
+                .HasForeignKey(yt => yt.MaSP)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Đảm bảo mỗi khách hàng chỉ thích 1 sản phẩm 1 lần
+            modelBuilder.Entity<YeuThich>()
+                .HasIndex(yt => new { yt.MaKH, yt.MaSP })
+                .IsUnique();
+
             // Cấu hình giá trị mặc định
             modelBuilder.Entity<SanPham>()
                 .Property(sp => sp.TinhTrang)
@@ -324,6 +328,10 @@ namespace K23CNT3_PhamVanLuc_2310900059.Data
 
             modelBuilder.Entity<PhieuNhap>()
                 .Property(pn => pn.NgayLap)
+                .HasDefaultValueSql("GETDATE()");
+
+            modelBuilder.Entity<YeuThich>() // THÊM ĐOẠN NÀY
+                .Property(yt => yt.NgayThem)
                 .HasDefaultValueSql("GETDATE()");
         }
     }

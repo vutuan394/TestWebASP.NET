@@ -317,6 +317,81 @@ namespace K23CNT3_PhamVanLuc_2310900059.Controllers
             return RedirectToAction("Customers");
         }
 
+        // GET: Chi tiết khách hàng
+        public async Task<IActionResult> CustomerDetail(string id)
+        {
+            if (!IsAdmin()) return RedirectToAction("Login", "Account");
+
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+
+            var khachHang = await _context.KhachHang
+                .Include(kh => kh.NhomNguoiDung)
+                .FirstOrDefaultAsync(kh => kh.MaKH == id);
+
+            if (khachHang == null)
+            {
+                return NotFound();
+            }
+
+            // Lấy danh sách đơn hàng của khách hàng
+            var donHang = await _context.HoaDon
+                .Where(hd => hd.MaKH == id)
+                .OrderByDescending(hd => hd.NgayLap)
+                .ToListAsync();
+
+            ViewBag.DonHang = donHang;
+
+            return View(khachHang);
+        }
+        private async Task<bool> KhachHangExists(string id)
+        {
+            return await _context.KhachHang.AnyAsync(e => e.MaKH == id);
+        }
+
+        // POST: Xóa khách hàng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteCustomer(string maKH)
+        {
+            if (!IsAdmin()) return RedirectToAction("Login", "Account");
+
+            try
+            {
+                var khachHang = await _context.KhachHang.FindAsync(maKH);
+                if (khachHang == null)
+                {
+                    TempData["Error"] = "Không tìm thấy khách hàng!";
+                    return RedirectToAction("Customers");
+                }
+
+                // Kiểm tra xem khách hàng có đơn hàng không (chỉ cảnh báo, vẫn cho xóa)
+                var hasOrders = await _context.HoaDon.AnyAsync(hd => hd.MaKH == maKH);
+                if (hasOrders)
+                {
+                    TempData["Error"] = "Khách hàng có đơn hàng. Vui lòng xóa đơn hàng trước!";
+                    return RedirectToAction("Customers");
+                }
+
+                _context.KhachHang.Remove(khachHang);
+                await _context.SaveChangesAsync();
+
+                TempData["Success"] = $"Đã xóa khách hàng {khachHang.HoTen} thành công!";
+                return RedirectToAction("Customers"); // QUAY LẠI TRANG CUSTOMERS
+            }
+            catch (DbUpdateException ex)
+            {
+                TempData["Error"] = $"Không thể xóa khách hàng. Có thể khách hàng đang được sử dụng trong đơn hàng. Chi tiết: {ex.Message}";
+                return RedirectToAction("Customers");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Lỗi khi xóa khách hàng: {ex.Message}";
+                return RedirectToAction("Customers");
+            }
+        }
         // GET: Chi tiết đơn hàng
         public async Task<IActionResult> OrderDetail(string id)
         {

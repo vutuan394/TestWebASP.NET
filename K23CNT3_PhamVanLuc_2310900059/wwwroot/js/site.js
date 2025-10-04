@@ -127,3 +127,88 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+// Xử lý nút yêu thích trên các trang sản phẩm
+function initializeFavoriteButtons() {
+    $(".favorite-toggle").off('click').on('click', function () {
+        var button = $(this);
+        var productId = button.data('product-id');
+        var isFavorite = button.hasClass('btn-danger');
+
+        // Thêm hiệu ứng
+        button.addClass('animate');
+        setTimeout(() => button.removeClass('animate'), 500);
+
+        $.post('/Account/ToggleFavorite', { maSP: productId }, function (response) {
+            if (response.success) {
+                if (isFavorite) {
+                    // Đang favorite -> chuyển sang không favorite
+                    button.removeClass('btn-danger').addClass('btn-outline-danger');
+                    button.html('<i class="far fa-heart"></i>');
+                    button.attr('title', 'Thêm vào yêu thích');
+                } else {
+                    // Không favorite -> chuyển sang favorite
+                    button.removeClass('btn-outline-danger').addClass('btn-danger');
+                    button.html('<i class="fas fa-heart"></i>');
+                    button.attr('title', 'Xóa khỏi yêu thích');
+                }
+
+                // Cập nhật số lượng yêu thích trong header
+                if (response.favoriteCount !== undefined) {
+                    $('#favoriteCount').text(response.favoriteCount);
+                }
+
+                // Hiển thị thông báo
+                showToast(response.message, 'success');
+            } else {
+                showToast(response.message, 'error');
+            }
+        }).fail(function (xhr, status, error) {
+            console.error('Error:', error);
+            showToast('Có lỗi xảy ra! Vui lòng thử lại.', 'error');
+        });
+    });
+}
+
+// Kiểm tra trạng thái yêu thích cho tất cả sản phẩm trên trang
+function checkAllFavoriteStatus() {
+    var productIds = [];
+
+    // Thu thập tất cả productId
+    $('.favorite-toggle').each(function () {
+        var productId = $(this).data('product-id');
+        if (productId) {
+            productIds.push(productId);
+        }
+    });
+
+    if (productIds.length === 0) return;
+
+    // Gửi một request duy nhất để kiểm tra trạng thái
+    $.post('/Account/CheckFavoriteStatus', { productIds: productIds }, function (response) {
+        if (response.success) {
+            $.each(response.favoriteStatus, function (productId, isFavorite) {
+                var button = $(`.favorite-toggle[data-product-id="${productId}"]`);
+                if (button.length > 0 && isFavorite) {
+                    button.removeClass('btn-outline-danger').addClass('btn-danger');
+                    button.html('<i class="fas fa-heart"></i>');
+                    button.attr('title', 'Xóa khỏi yêu thích');
+                }
+            });
+        }
+    }).fail(function (xhr, status, error) {
+        console.error('Error checking favorite status:', error);
+    });
+}
+
+// Khởi tạo khi trang load
+document.addEventListener('DOMContentLoaded', function () {
+    initializeFavoriteButtons();
+    checkAllFavoriteStatus();
+});
+
+// Khởi tạo lại khi có nội dung mới được load (ví dụ: qua AJAX)
+$(document).on('ajaxComplete', function () {
+    initializeFavoriteButtons();
+    checkAllFavoriteStatus();
+});
